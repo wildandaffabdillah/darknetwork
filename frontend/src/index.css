@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3a5f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0891b2;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e3a5f #0a0a0f;
+}
+
+/* ===== Glassmorphism ===== */
+@layer components {
+  .glass {
+    @apply bg-gradient-to-br from-white/[0.05] to-white/[0.02] backdrop-blur-xl border border-white/[0.08] shadow-xl;
+  }
+
+  .glass-strong {
+    @apply bg-gradient-to-br from-white/[0.08] to-white/[0.03] backdrop-blur-2xl border border-white/[0.12] shadow-2xl;
+  }
+
+  .glass-card {
+    @apply glass rounded-xl p-5 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-white/[0.15] shadow-2xl;
+    transform: translateY(-2px);
+  }
+
+  .glass-sidebar {
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(10, 10, 15, 0.98));
+    @apply backdrop-blur-2xl border-r border-white/[0.06];
+  }
+}
+
+/* ===== Glow Animations ===== */
+@keyframes glow-green-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px #10b981, 0 0 8px #10b98144;
+  }
+  50% {
+    box-shadow: 0 0 8px #10b981, 0 0 16px #10b98166, 0 0 24px #10b98133;
+  }
+}
+
+@keyframes glow-red-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px #ef4444, 0 0 8px #ef444444;
+  }
+  50% {
+    box-shadow: 0 0 8px #ef4444, 0 0 16px #ef444466, 0 0 24px #ef444433;
+  }
+}
+
+@keyframes glow-cyan-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px #00d4ff, 0 0 8px #00d4ff44;
+  }
+  50% {
+    box-shadow: 0 0 8px #00d4ff, 0 0 16px #00d4ff66, 0 0 24px #00d4ff33;
+  }
+}
+
+.status-dot-online {
+  animation: glow-green-pulse 2s ease-in-out infinite;
+}
+
+.status-dot-offline {
+  animation: glow-red-pulse 2s ease-in-out infinite;
+}
+
+.status-dot-warning {
+  animation: glow-cyan-pulse 2s ease-in-out infinite;
+}
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-emerald-400;
+}
+
+.gradient-text-warm {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-red-400;
+}
+
+/* ===== Card Hover & Focus ===== */
+.card-hover-glow:hover {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1), 0 0 40px rgba(0, 212, 255, 0.05);
+}
+
+/* ===== Connection Lines Animation ===== */
+@keyframes dash-flow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -20; }
+}
+
+.animated-dash {
+  animation: dash-flow 1s linear infinite;
+}
+
+/* ===== Grid Background ===== */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== Subtle Noise Texture ===== */
+.noise-bg {
+  position: relative;
+}
+
+.noise-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Smooth Transitions ===== */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Packet Animations ===== */
+@keyframes packet-transmit {
+  0% { transform: translateX(0); opacity: 0; filter: hue-rotate(0deg); }
+  10% { opacity: 1; }
+  50% { filter: hue-rotate(90deg); /* Cyan to Blue */ }
+  90% { opacity: 1; }
+  100% { transform: translateX(240px); opacity: 0; filter: hue-rotate(180deg); /* Blue to Green */ }
+}
+
+.animate-packet {
+  animation: packet-transmit 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ===== Timeline Styles ===== */
+.timeline-event {
+  @apply relative pl-6 pb-4 border-l border-white/[0.08] last:border-transparent last:pb-0;
+}
+
+.timeline-event::before {
+  content: '';
+  @apply absolute left-[-5px] top-1.5 w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)];
+}
+
+.timeline-event.success::before {
+  @apply bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)];
+}
+
+.timeline-event.running::before {
+  @apply bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.6)] animate-pulse;
+}
+
+.timeline-container::-webkit-scrollbar {
+  width: 4px;
+}
